@@ -18,6 +18,7 @@ import {
   X,
 } from "lucide-react";
 import axios from "axios";
+import { API_BASE_URL, resolveFileUrl } from "../lib/api";
 // import toast from "react-hot-toast";
 // import { s } from "framer-motion/dist/types.d-CQt5spQA";
 const AdminDashboard = () => {
@@ -30,7 +31,7 @@ const AdminDashboard = () => {
   const fetchApprovedTeachers = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:5002/api/admin/teachers",
+        `${API_BASE_URL}/api/admin/teachers`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -46,7 +47,7 @@ const AdminDashboard = () => {
   const fetchApprovedStudents = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:5002/api/admin/students",
+        `${API_BASE_URL}/api/admin/students`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -63,7 +64,7 @@ const AdminDashboard = () => {
   const fetchSubjects = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:5002/api/subjects/all",
+        `${API_BASE_URL}/api/subjects/all`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -161,8 +162,24 @@ const AdminDashboard = () => {
           <div className="bg-white/80 backdrop-blur-sm p-6 rounded-2xl border border-gray-200 min-h-[500px]">
             {activeTab === "overview" && <AdminOverview setActiveTab={setActiveTab}/>}
             {activeTab === "notices" && <NoticeManagement />}
-            {activeTab === "students" && <StudentManagement approvedStudents={approvedStudents}  setApprovedStudents={setApprovedStudents} fetchApprovedStudents/>}
-            {activeTab === "teachers" && <TeacherManagement SUBJECT_LIST={SUBJECT_LIST} approvedTeachers={approvedTeachers} setApprovedTeachers={setApprovedTeachers} subjects={subjects} setSubjects={setSubjects} fetchSubjects fetchApprovedTeachers/>}
+            {activeTab === "students" && (
+              <StudentManagement
+                approvedStudents={approvedStudents}
+                setApprovedStudents={setApprovedStudents}
+                fetchApprovedStudents={fetchApprovedStudents}
+              />
+            )}
+            {activeTab === "teachers" && (
+              <TeacherManagement
+                SUBJECT_LIST={SUBJECT_LIST}
+                approvedTeachers={approvedTeachers}
+                setApprovedTeachers={setApprovedTeachers}
+                subjects={subjects}
+                setSubjects={setSubjects}
+                fetchSubjects={fetchSubjects}
+                fetchApprovedTeachers={fetchApprovedTeachers}
+              />
+            )}
           </div>
         </div>
       </div>
@@ -271,7 +288,7 @@ const NoticeManagement = () => {
   useEffect(() => {
     const fetchNotices = async () => {
       try {
-        const res = await axios.get("http://localhost:5002/api/notices");
+        const res = await axios.get(`${API_BASE_URL}/api/notices`);
         setNotices(res.data || []);
       } catch (err) {
         console.error("Error fetching notices:", err);
@@ -312,7 +329,7 @@ const NoticeManagement = () => {
       }
 
       const res = await axios.post(
-        "http://localhost:5002/api/notices",
+        `${API_BASE_URL}/api/notices`,
         formData,
         {
           headers: {
@@ -344,7 +361,7 @@ const NoticeManagement = () => {
     if (!confirm("Are you sure you want to delete this notice?")) return;
 
     try {
-      await axios.delete(`http://localhost:5002/api/notices/${id}`, {
+      await axios.delete(`${API_BASE_URL}/api/notices/${id}`, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
@@ -555,7 +572,7 @@ const NoticeManagement = () => {
                     </p>
                   </div>
                   <a
-                    href={`http://localhost:5002/${notice.fileUrl}`}
+                    href={resolveFileUrl(notice.fileUrl)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 px-3 py-1 bg-blue-500 text-white text-sm rounded hover:bg-blue-600 transition-colors"
@@ -590,7 +607,7 @@ const StudentManagement = ({approvedStudents,fetchApprovedStudents}) => {
   const fetchPendingStudents = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:5002/api/admin/pending-users?role=student",
+        `${API_BASE_URL}/api/admin/pending-users?role=student`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -608,7 +625,7 @@ const StudentManagement = ({approvedStudents,fetchApprovedStudents}) => {
   const handleApproveStudent = async (userId) => {
     try {
       await axios.put(
-        `http://localhost:5002/api/admin/approve-user/${userId}`,
+        `${API_BASE_URL}/api/admin/approve-user/${userId}`,
         {},
         {
           headers: {
@@ -739,7 +756,7 @@ const TeacherManagement = ({approvedTeachers,fetchApprovedTeachers,SUBJECT_LIST}
   const fetchPendingTeachers = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:5002/api/admin/pending-users?role=teacher",
+        `${API_BASE_URL}/api/admin/pending-users?role=teacher`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -757,7 +774,7 @@ const TeacherManagement = ({approvedTeachers,fetchApprovedTeachers,SUBJECT_LIST}
   const handleApproveTeacher = async (userId) => {
     try {
       await axios.put(
-        `http://localhost:5002/api/admin/approve-user/${userId}`,
+        `${API_BASE_URL}/api/admin/approve-user/${userId}`,
         {},
         {
           headers: {
@@ -838,7 +855,7 @@ const TeacherManagement = ({approvedTeachers,fetchApprovedTeachers,SUBJECT_LIST}
   const handleSaveSubjects = async (teacherId) => {
     try {
       await axios.put(
-        `http://localhost:5002/api/admin/assign-subjects/${teacherId}`,
+        `${API_BASE_URL}/api/admin/assign-subjects/${teacherId}`,
         { subjects: selectedSubjects },
         {
           headers: {
@@ -932,23 +949,7 @@ const TeacherManagement = ({approvedTeachers,fetchApprovedTeachers,SUBJECT_LIST}
                   <td className="px-6 py-4">{teacher.name}</td>
                   <td className="px-6 py-4">{teacher.email}</td>
                   <td className="px-6 py-4">
-                    {editSubjectsId === teacher._id ? (
-                      <div className="flex flex-wrap gap-2">
-                        {SUBJECT_LIST.map((subject) => (
-                          <label
-                            key={subject}
-                            className="flex items-center gap-1"
-                          >
-                            <input
-                              type="checkbox"
-                              checked={selectedSubjects.includes(subject)}
-                              onChange={() => handleSubjectToggle(subject)}
-                            />
-                            <span>{subject}</span>
-                          </label>
-                        ))}
-                      </div>
-                    ) : teacher.subjects && teacher.subjects.length > 0 ? (
+                    {teacher.subjects && teacher.subjects.length > 0 ? (
                       <span>
                         {teacher.subjects.length >3 
                         ? `${teacher.subjects.slice(0,3).join(", ")}...`
@@ -971,15 +972,6 @@ const TeacherManagement = ({approvedTeachers,fetchApprovedTeachers,SUBJECT_LIST}
                   </td>
                 </tr>
               ))}
-              {showSubjectsModal && (
-                <SubjectsModal
-                  teacher={approvedTeachers.find(
-                    (t) => t._id === editSubjectsId
-                  )}
-                  onClose={handleCloseSubjectsModal}
-                  onSave={handleSaveSubjects}
-                />
-              )}
               {approvedTeachers.length === 0 && (
                 <tr>
                   <td colSpan={4} className="text-center py-4 text-gray-500">
@@ -991,6 +983,13 @@ const TeacherManagement = ({approvedTeachers,fetchApprovedTeachers,SUBJECT_LIST}
           </table>
         </div>
       </div>
+      {showSubjectsModal && editSubjectsId && (
+        <SubjectsModal
+          teacher={approvedTeachers.find((t) => t._id === editSubjectsId)}
+          onClose={handleCloseSubjectsModal}
+          onSave={handleSaveSubjects}
+        />
+      )}
     </div>
   );
 };

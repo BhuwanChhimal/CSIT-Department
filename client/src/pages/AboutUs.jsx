@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Clock, MapPin, Trophy, GraduationCap, Users, BookOpen } from 'lucide-react';
+import { assetUrl } from '../lib/api';
 
 export default function AboutUs() {
 
@@ -18,7 +19,10 @@ export default function AboutUs() {
       <div className="relative bg-gradient-to-r from-blue-900 to-blue-700 h-64 md:h-80">
         <div className="absolute inset-0 overflow-hidden">
           <div className="bg-gradient-to-r from-blue-900/90 to-blue-800/80 absolute inset-0 z-10"></div>
-          <div className="bg-[url('/api/placeholder/1920/600')] bg-cover bg-center absolute inset-0"></div>
+          <div
+            className="bg-cover bg-center absolute inset-0"
+            style={{ backgroundImage: `url(${assetUrl('clg-img.webp')})` }}
+          ></div>
         </div>
         <div className="container mx-auto px-4 h-full flex justify-between items-center relative z-20">
           <div className="max-w-3xl">
@@ -26,7 +30,7 @@ export default function AboutUs() {
             <p className="text-blue-100 text-lg md:text-xl">Fostering excellence in scientific education and research since 1992</p>
           </div>
           <div className='bg-white rounded-full p-4 shadow-lg'>
-            <img src="/collegelogo.png" alt="college-logo" />
+            <img src={assetUrl("collegelogo.png")} alt="college-logo" />
           </div>
         </div>
       </div>
@@ -287,7 +291,7 @@ export default function AboutUs() {
             <div className="sticky top-6">
               {/* Campus Image */}
               <div className="mb-6 rounded-lg overflow-hidden shadow-md">
-                <img src="/clg-img.webp" alt="Amrit Science Campus Building" className="w-full h-auto" />
+                <img src={assetUrl("clg-img.webp")} alt="Amrit Science Campus Building" className="w-full h-auto" />
               </div>
               
               {/* Location */}
@@ -298,7 +302,7 @@ export default function AboutUs() {
                 </h3>
                 <p className="text-gray-600 mb-3">Lainchaur, Kathmandu, Nepal</p>
                 <div className="bg-gray-200 h-40 rounded flex items-center justify-center">
-                  <img src="/clg-map.png" alt="campus location" />
+                  <img src={assetUrl("clg-map.png")} alt="campus location" />
                 </div>
                 <a href="#" className="inline-block mt-3 text-blue-600 text-sm hover:underline">Get Directions</a>
               </div>

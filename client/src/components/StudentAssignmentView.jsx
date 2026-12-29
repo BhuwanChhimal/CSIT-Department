@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import { API_BASE_URL, resolveFileUrl } from "../lib/api";
 import { File, Download, Calendar } from "lucide-react";
 import useAuthStore from "@/store/authStore";
-import { set } from "date-fns";
 
 const StudentAssignmentView = ({ updatePendingAssignmentsCount }) => {
   const [assignments, setAssignments] = useState([]);
@@ -22,7 +22,7 @@ const StudentAssignmentView = ({ updatePendingAssignmentsCount }) => {
     try {
       setLoading(true);
       const response = await axios.get(
-        "http://localhost:5002/api/assignments/student",
+        `${API_BASE_URL}/api/assignments/student`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -53,7 +53,7 @@ const StudentAssignmentView = ({ updatePendingAssignmentsCount }) => {
   const getAssignmentGrade = async () => {
     try {
       const res = await axios.get(
-        `http://localhost:5002/api/assignments/grades/${profile?._id}`,
+        `${API_BASE_URL}/api/assignments/grades/${profile?._id}`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -72,7 +72,7 @@ const StudentAssignmentView = ({ updatePendingAssignmentsCount }) => {
 
     try {
       await axios.post(
-        `http://localhost:5002/api/assignments/${assignmentId}/submit`,
+        `${API_BASE_URL}/api/assignments/${assignmentId}/submit`,
         formData,
         {
           headers: {
@@ -100,7 +100,7 @@ const StudentAssignmentView = ({ updatePendingAssignmentsCount }) => {
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
         {assignments.map((assignment) => {
-          const gradeObj = grade.find(
+          const gradeObj = (grade || []).find(
             (g) => g.assignmentId === assignment._id
           );
           return (
@@ -128,17 +128,19 @@ const StudentAssignmentView = ({ updatePendingAssignmentsCount }) => {
                 </span>
 
                 <span>
-                  {gradeObj ? (
-                    <span className="text-black font-semibold"> Grade: {gradeObj ? gradeObj.grade : "Not graded yet"}</span>
+                  {gradeObj?.grade ? (
+                    <span className="text-black font-semibold">
+                      Grade: {gradeObj.grade}
+                    </span>
                   ) : (
-                    <span></span>
+                    <span className="text-gray-400">Not graded yet</span>
                   )}
                 </span>
               </div>
 
               <div className="flex items-center gap-4">
                 <span className="text-sm text-gray-500">
-                  By: {assignment.teacher.name}
+                  By: {assignment.teacher?.name || "Department Faculty"}
                 </span>
 
                 {/* Upload Input */}
@@ -165,7 +167,7 @@ const StudentAssignmentView = ({ updatePendingAssignmentsCount }) => {
                 </label>
 
                 <a
-                  href={`http://localhost:5002/${assignment.fileUrl}`}
+                  href={resolveFileUrl(assignment.fileUrl)}
                   download
                   className="flex items-center gap-2 px-3 py-2 bg-blue-50 text-blue-600 rounded-lg hover:bg-blue-100 transition-colors"
                 >

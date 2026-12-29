@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { API_BASE_URL } from "../lib/api";
 import {
   BrainCircuit,
   LoaderCircle,
@@ -7,9 +8,6 @@ import {
   Sparkles,
   TrendingUp,
 } from "lucide-react";
-
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:5002";
 
 const SECTION_ORDER = ["Academics", "Wellbeing", "Lifestyle", "Profile"];
 
@@ -248,9 +246,10 @@ export default function MarksPredictor({ attendancePercentage = null }) {
               Estimate your exam score from the habits that matter most
             </h2>
             <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600">
-              This version runs inside the main app, validates every field on the
-              server, and uses a reproducible 14-factor ridge regression model
-              trained from the bundled student habits dataset.
+              This version validates every field before each prediction and uses
+              a reproducible 14-factor ridge regression model trained from the
+              bundled student habits dataset. It runs directly in your browser
+              on this demo site.
             </p>
           </div>
 

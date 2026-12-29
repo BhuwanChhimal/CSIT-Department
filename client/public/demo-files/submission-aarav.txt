@@ -1,0 +1,13 @@
+Sorting Algorithms Lab Report
+
+Introduction
+Sorting is one of the most fundamental operations in computer science because many algorithms become faster when data is already ordered. In this lab we implemented bubble sort, insertion sort, merge sort, and quick sort to understand how their theoretical complexity behaves on real inputs.
+
+Implementation
+Each algorithm receives an array of integers and returns a new sorted array. Bubble sort repeatedly compares adjacent elements and swaps them when they are out of order. Insertion sort builds the sorted portion one element at a time by shifting larger elements to the right. Merge sort divides the array into two halves, recursively sorts each half, and merges the results in linear time. Quick sort chooses the last element as a pivot and partitions the array around it.
+
+Results and Discussion
+Bubble sort and insertion sort performed reasonably well on arrays with 100 elements, but they became noticeably slow on random arrays of 10000 elements because both algorithms require quadratic time in the average case. Insertion sort was very fast on already sorted input because it only needed one comparison per element. Merge sort consistently took O(n log n) time regardless of the input order, though it required additional memory for temporary arrays. Quick sort was the fastest overall on random data, but its performance degraded toward O(n squared) when the pivot was chosen poorly on already sorted input.
+
+Conclusion
+For small or nearly sorted datasets insertion sort is simple and efficient. For large datasets merge sort provides predictable performance, while quick sort is usually the practical choice when average-case speed matters and a good pivot strategy is used.

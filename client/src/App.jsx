@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
 import MainNavbar from "./components/MainNavbar";
-import { Routes, Route } from "react-router";
+import { Routes, Route, Navigate } from "react-router";
 import AuthPage from "./pages/AuthPage";
 import Home from "./pages/Home";
 import SecondNavbar from "./components/SecondNavbar";
@@ -22,34 +22,16 @@ import EighthSem from "./pages/semesters/EighthSem";
 import StudentProfile from "./pages/profile/StudentProfile";
 import TeacherProfile from "./pages/profile/TeacherProfile";
 import AdminProfile from "./pages/profile/AdminProfile";
-import axios from "axios";
 import SyllabusPage from "./pages/syllabus/SyllabusPage";
+
 const App = () => {
-  const [subjects, setSubjects] = useState([]);
-  const getSubjectId = async () => {
-    try {
-      const res = await axios.get("http://localhost:5002/api/subjects/all");
-
-      setSubjects(res.data.data);
-      console.log("app.jsx:", res.data.data);
-    } catch (error) {
-      console.log(error);
-    }
-  };
-  useEffect(() => {
-    getSubjectId();
-  }, []);
-
   return (
     <div className="relative">
       <div className="fixed top-0 w-full z-50">
         <MainNavbar />
-
         <SecondNavbar />
       </div>
       <div className="relative">
-        {" "}
-        {/* Adjust padding-top based on combined navbar height */}
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/auth" element={<AuthPage />} />
@@ -115,10 +97,10 @@ const App = () => {
           />
 
           <Route
-      
-            path={`/semester/:semester/subject/:subjectId`}
+            path="/semester/:semester/subject/:subjectId"
             element={<SyllabusPage />}
           />
+          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </div>
     </div>

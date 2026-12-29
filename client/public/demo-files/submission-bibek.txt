@@ -1,0 +1,13 @@
+Comparing Sorting Techniques in C
+
+Overview
+The purpose of this experiment was to measure how several classic sorting methods behave when the number of input values grows. I wrote separate functions for selection sort, heap sort, and radix sort and timed them with a hardware timer on my laptop.
+
+Method
+Each test generated three kinds of input: ascending values, descending values, and uniformly random values. The program repeated every measurement five times and recorded the median running time so that background processes would not distort the outcome. Memory usage was tracked by counting the extra array allocations inside each routine.
+
+Observations
+Selection sort always scanned the remaining unsorted section, so its cost stayed quadratic even when the input was already ordered. Heap sort built a binary heap in linear time and then extracted the maximum repeatedly, giving reliable n log n behavior with no extra array. Radix sort processed digits from least significant to most significant and was clearly the quickest method for large integer collections, although it cannot be applied directly to arbitrary objects without defining a stable key.
+
+Final Remarks
+The experiment confirmed that algorithm choice should depend on the data type, available memory, and whether stable ordering is required. Radix sort suits dense integer keys, heap sort offers dependable in-place performance, and simple quadratic methods remain useful only for tiny arrays.

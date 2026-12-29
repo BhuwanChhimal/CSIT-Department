@@ -1,0 +1,5 @@
+Personal Portfolio Project
+
+I built my portfolio with semantic HTML sections for the header, hero, projects, and contact area. The navigation stays fixed at the top and becomes a simple wrap on small screens through a media query. Three project cards describe my sorting visualizer, attendance tracker, and library management application. Each card contains a title, short summary, and technology tags.
+
+The contact form validates the name, email pattern, and minimum message length before showing a confirmation message. I used CSS grid for the projects section and flexbox for the navigation bar. All colors are defined once using custom properties so the theme can be changed easily. The site was tested in Chrome and Firefox at desktop and mobile viewport widths.

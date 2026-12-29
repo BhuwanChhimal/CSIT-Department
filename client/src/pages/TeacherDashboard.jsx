@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import AssignmentManagementComp from "@/components/AssignmentManagementComp";
 import axios from "axios";
+import { API_BASE_URL } from "../lib/api";
 import { format } from "date-fns";
 import PlagiarismChecker from "@/components/PlagiarismChecker";
 import useAuthStore from "@/store/authStore";
@@ -52,7 +53,7 @@ const TeacherDashboard = () => {
   const fetchAssignments = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:5002/api/assignments/teacher",
+        `${API_BASE_URL}/api/assignments/teacher`,
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -65,7 +66,7 @@ const TeacherDashboard = () => {
     await Promise.all(
       response.data.map(async (assignment) => {
         const res = await axios.get(
-          `http://localhost:5002/api/assignments/${assignment._id}/submissions`,
+          `${API_BASE_URL}/api/assignments/${assignment._id}/submissions`,
           {
             headers: { Authorization: `Bearer ${token}` },
           }
@@ -84,7 +85,7 @@ const TeacherDashboard = () => {
       const fetchStudents = async () => {
         try {
           const res = await axios.get(
-            "http://localhost:5002/api/admin/students",
+            `${API_BASE_URL}/api/admin/students`,
             {
               headers: {
                 Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -177,13 +178,13 @@ const TeacherDashboard = () => {
 
             <div className="bg-white/80 backdrop-blur-sm p-6 rounded-2xl border border-gray-200 shadow-sm">
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-semibold text-gray-800">
-                  Student Requests
-                </h3>
+                <h3 className="font-semibold text-gray-800">Students</h3>
                 <Bell size={20} className="text-green-500" />
               </div>
-              <p className="text-3xl font-bold text-gray-900">5</p>
-              <p className="text-sm text-gray-500 mt-1">New requests</p>
+              <p className="text-3xl font-bold text-gray-900">
+                {students.length}
+              </p>
+              <p className="text-sm text-gray-500 mt-1">Approved students</p>
             </div>
           </div>
 
@@ -194,16 +195,14 @@ const TeacherDashboard = () => {
               <AssignmentManagement
                 assignments={assignments}
                 setAssignments={setAssignments}
-                fetchAssignments
-                fetchSubmissions
                 submissions={submissions}
                 setSubmissions={setSubmissions}
                 pendingAssignmentsCount={pendingAssignmentsCount}
                 setPendingAssignmentsCount={setPendingAssignmentsCount}
               />
             )}
-            {activeTab === "attendance" && <AttendanceTracking students={students} setStudents={setStudents} profile={profile}/>}
-            {activeTab === "students" && <StudentManagement students={students} setStudents={setStudents}/>}
+            {activeTab === "attendance" && <AttendanceTracking students={students} profile={profile}/>}
+            {activeTab === "students" && <StudentManagement students={students}/>}
             {activeTab === "ai-features" && (
               <PlagiarismChecker assignments={assignments} />
             )}
@@ -229,7 +228,7 @@ const TeacherOverview = ({ profile }) => (
         </thead>
         <tbody className="bg-white divide-y divide-gray-200">
           {profile?.subjects?.map((subject) => (
-            <tr key={subject.id} className="hover:bg-gray-50 transition-colors">
+            <tr key={subject} className="hover:bg-gray-50 transition-colors">
               <td className="px-6 py-4 whitespace-nowrap text- font-medium text-gray-900">
                 {subject}
               </td>
@@ -248,14 +247,12 @@ const AssignmentManagement = ({
   setSubmissions,
   assignments,
   setAssignments,
-  fetchAssignments,
 }) => (
   <div className="space-y-6">
     <h2 className="text-2xl font-bold">Assignment Management</h2>
     <AssignmentManagementComp
       assignments={assignments}
       setAssignments={setAssignments}
-      fetchAssignments
       submissions={submissions}
       setSubmissions={setSubmissions}
       pendingAssignmentsCount={pendingAssignmentsCount}
@@ -264,7 +261,7 @@ const AssignmentManagement = ({
   </div>
 );
 
-const AttendanceTracking = ({students,setStudents, teacher,profile }) => {
+const AttendanceTracking = ({students, profile }) => {
   const [attendance, setAttendance] = useState({});
   const [selectedDate, setSelectedDate] = useState(
     format(new Date(), "yyyy-MM-dd")
@@ -278,7 +275,7 @@ const AttendanceTracking = ({students,setStudents, teacher,profile }) => {
   const fetchAttendanceRecords = async () => {
     try {
       const res = await axios.get(
-        `http://localhost:5002/api/attendance/teacher?date=${selectedDate}`,
+        `${API_BASE_URL}/api/attendance/teacher?date=${selectedDate}`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -300,7 +297,7 @@ const AttendanceTracking = ({students,setStudents, teacher,profile }) => {
   const handleMarkAttendance = async (studentId, subject, status) => {
     try {
       await axios.post(
-        "http://localhost:5002/api/attendance/mark",
+        `${API_BASE_URL}/api/attendance/mark`,
         {
           studentId,
           subject,
@@ -324,7 +321,7 @@ const AttendanceTracking = ({students,setStudents, teacher,profile }) => {
         await Promise.all(
           students.map((student) =>
             axios.post(
-              "http://localhost:5002/api/attendance/mark",
+              `${API_BASE_URL}/api/attendance/mark`,
               {
                 studentId: student._id,
                 subject,
@@ -451,7 +448,7 @@ const AttendanceTracking = ({students,setStudents, teacher,profile }) => {
   );
 };
 
-const StudentManagement = ({students,setStudents}) => {
+const StudentManagement = ({students}) => {
   console.log("Students in StudentManagement:", students);
   return(
   <div className="space-y-6">

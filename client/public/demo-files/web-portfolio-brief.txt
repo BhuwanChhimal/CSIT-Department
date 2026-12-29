@@ -1,0 +1,11 @@
+Web Technology Assignment: Responsive Personal Portfolio
+Build a responsive personal portfolio website using HTML, CSS, and JavaScript.
+
+Requirements:
+1. A fixed navigation bar with links to About, Projects, and Contact sections.
+2. A hero section with your name, short introduction, and profile image.
+3. A projects grid that displays at least three project cards and adapts to mobile screens.
+4. A contact form with client-side validation for name, email, and message fields.
+5. Clean, semantic markup and no external CSS frameworks.
+
+Submit the source files in a zip archive or a GitHub repository link.

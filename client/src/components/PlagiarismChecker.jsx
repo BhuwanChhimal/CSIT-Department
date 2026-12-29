@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import axios from "axios";
+import { API_BASE_URL, resolveFileUrl } from "../lib/api";
 import {
   AlertTriangle,
   FileText,
@@ -9,9 +10,6 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
-
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:5002";
 
 const riskStyles = {
   high: "bg-rose-100 text-rose-700 border-rose-200",
@@ -187,10 +185,9 @@ export default function PlagiarismChecker({ assignments = [] }) {
               Review suspicious overlap across real student submissions
             </h2>
             <p className="mt-3 max-w-3xl text-sm leading-6 text-slate-600">
-              This checker analyzes uploaded submissions inside the main app,
-              extracts text from supported files, ignores matching assignment prompt
-              language, and ranks student pairs with evidence-backed similarity
-              signals instead of a single opaque score.
+              This checker analyzes student submissions, ignores matching
+              assignment prompt language, and ranks pairs with evidence-backed
+              similarity signals instead of a single opaque score.
             </p>
           </div>
 
@@ -356,7 +353,7 @@ export default function PlagiarismChecker({ assignments = [] }) {
 
                             <div className="flex flex-wrap gap-2">
                               <a
-                                href={`${API_BASE_URL}/${pair.left.fileUrl}`}
+                                href={resolveFileUrl(pair.left.fileUrl)}
                                 target="_blank"
                                 rel="noreferrer"
                                 className="rounded-2xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-400 hover:bg-slate-50"
@@ -364,7 +361,7 @@ export default function PlagiarismChecker({ assignments = [] }) {
                                 Open Left
                               </a>
                               <a
-                                href={`${API_BASE_URL}/${pair.right.fileUrl}`}
+                                href={resolveFileUrl(pair.right.fileUrl)}
                                 target="_blank"
                                 rel="noreferrer"
                                 className="rounded-2xl border border-slate-300 bg-white px-3 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-400 hover:bg-slate-50"
@@ -615,9 +612,11 @@ export default function PlagiarismChecker({ assignments = [] }) {
                 <h3 className="text-lg font-semibold">Supported Inputs</h3>
               </div>
               <p className="mt-4 text-sm leading-6 text-slate-600">
-                Submission reports currently extract text from supported plain-text
-                formats, `docx`, and `pdf` files. Files without enough extractable
-                text are surfaced separately so they do not silently skew the report.
+                Submission reports extract text from supported files. On this
+                online demo, seeded submissions already include extracted text and
+                newly uploaded plain-text files are scanned instantly. Files without
+                enough extractable text are surfaced separately so they do not
+                silently skew the report.
               </p>
             </div>
           </div>

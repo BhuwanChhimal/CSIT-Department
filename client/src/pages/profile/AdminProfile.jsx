@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import useAuthStore from '@/store/authStore';
 import axios from 'axios';
+import { API_BASE_URL } from "../../lib/api";
 
 const AdminProfile = () => {
   const {profile} = useAuthStore();
@@ -35,7 +36,7 @@ const AdminProfile = () => {
   const fetchApprovedTeachers = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:5002/api/admin/teachers",
+        `${API_BASE_URL}/api/admin/teachers`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -51,7 +52,7 @@ const AdminProfile = () => {
   const fetchApprovedStudents = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:5002/api/admin/students",
+        `${API_BASE_URL}/api/admin/students`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -68,7 +69,7 @@ const AdminProfile = () => {
   const fetchSubjects = async () => {
     try {
       const response = await axios.get(
-        "http://localhost:5002/api/subjects/all",
+        `${API_BASE_URL}/api/subjects/all`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,

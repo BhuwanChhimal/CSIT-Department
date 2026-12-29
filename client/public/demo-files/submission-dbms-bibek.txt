@@ -1,0 +1,5 @@
+Result Management Database Redesign
+
+In my analysis the spreadsheet repeats subject information for every student and also repeats student information for every subject. These repetitions lead to inconsistent values when a teacher changes a subject title or when a student changes their semester. The first step is to eliminate repeating columns and give every row a unique identifier, which satisfies the atomicity requirement of the first normal form.
+
+Next, partial dependencies are removed by separating entities that describe students, subjects, and academic results. The enrollment relationship connects a student with the subjects registered in a given semester. Finally, transitive dependencies are removed by pulling teacher details into their own relation and linking subjects to teachers by identifier. The resulting tables use foreign keys with referential integrity constraints and cascade rules. I also added a unique constraint on roll number and a check constraint that internal marks stay between zero and forty. The redesigned schema removes redundancy and makes reporting queries simpler and more reliable.

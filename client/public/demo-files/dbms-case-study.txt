@@ -1,0 +1,11 @@
+Database Management System Case Study
+Normalization of a College Result Management Database
+
+Scenario
+A college currently stores student results in a single spreadsheet containing student name, roll number, program, semester, subject code, subject title, credits, teacher name, internal marks, and final marks. The same student details and subject details are repeated for every result row, which causes update anomalies and wasted storage.
+
+Tasks
+1. Identify the functional dependencies in the given spreadsheet.
+2. Normalize the relation up to Third Normal Form (3NF), showing each step from 1NF to 2NF to 3NF.
+3. Draw an entity relationship diagram for the final schema.
+4. Explain how your design prevents insertion, deletion, and update anomalies.

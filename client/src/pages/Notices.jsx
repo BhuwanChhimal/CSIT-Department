@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
+import { API_BASE_URL, resolveFileUrl } from "../lib/api";
 import {
   Calendar,
   Pin,
@@ -24,7 +25,7 @@ export default function Notices() {
 
   const fetchNotices = async () => {
     try {
-      const res = await axios.get("http://localhost:5002/api/notices"); // 🔥 fetch from backend
+      const res = await axios.get(`${API_BASE_URL}/api/notices`); // 🔥 fetch from backend
       setNotices(res.data || []);
     } catch (error) {
       console.error("Error fetching notices:", error);
@@ -74,7 +75,7 @@ export default function Notices() {
   const handleDownload = (fileUrl, fileName) => {
     // Create a temporary link element and trigger download
     const link = document.createElement("a");
-    link.href = `http://localhost:5002/${fileUrl}`;
+    link.href = resolveFileUrl(fileUrl);
     link.download = fileName;
     link.target = "_blank";
     document.body.appendChild(link);

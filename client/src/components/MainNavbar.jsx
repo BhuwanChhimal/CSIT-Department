@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { useNavigate } from "react-router";
 import { FaRegUser } from "react-icons/fa";
 import { AiOutlineLogin, AiOutlineLogout } from "react-icons/ai";
@@ -11,6 +11,7 @@ import {
   DropdownMenuSeparator,
 } from "@/components/ui/dropdown-menu";
 import useAuthStore from "../store/authStore";
+import { assetUrl } from "../lib/api";
 
 const MainNavbar = () => {
   const navigate = useNavigate();
@@ -46,7 +47,7 @@ const MainNavbar = () => {
         >
           <div className="shrink-0">
             <img
-              src="/collegelogo.png"
+              src={assetUrl("collegelogo.png")}
               className="w-12 h-12 md:w-16 md:h-16 cursor-pointer"
               alt="clg-logo"
             />

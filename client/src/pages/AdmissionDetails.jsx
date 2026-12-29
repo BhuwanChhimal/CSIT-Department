@@ -11,7 +11,6 @@ const AdmissionDetails = () => {
     
   }, []);
 
-  const [expandedCourse, setExpandedCourse] = useState(null);
   const [activeTab, setActiveTab] = useState('requirements');
 
   const courseInfo = {
@@ -35,10 +34,6 @@ const AdmissionDetails = () => {
     { date: 'August 25, 2025', event: 'Counseling & Admission' },
     { date: 'September 5, 2025', event: 'Classes Begin' }
   ];
-
-  const toggleCourse = (courseId) => {
-    setExpandedCourse(expandedCourse === courseId ? null : courseId);
-  };
 
   return (
     <div className="min-h-screen pt-55">

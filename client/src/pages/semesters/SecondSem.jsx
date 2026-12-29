@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { Book } from 'lucide-react';
 import axios from 'axios';
+import { API_BASE_URL } from "../../lib/api";
 
 const SecondSem = () => {
   const navigate = useNavigate();
@@ -15,7 +16,7 @@ const SecondSem = () => {
 
   const fetchSubjects = async () => {
     try {
-      const res = await axios.get("http://localhost:5002/api/subjects/semester/2");
+      const res = await axios.get(`${API_BASE_URL}/api/subjects/semester/2`);
       console.log("Fetched notices:", res.data);
       setSubjects(res.data.data || []);
     } catch (error) {

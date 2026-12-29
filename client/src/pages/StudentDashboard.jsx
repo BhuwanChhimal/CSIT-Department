@@ -14,6 +14,7 @@ import StudentAssignmentView from "@/components/StudentAssignmentView";
 import useAuthStore from "@/store/authStore";
 import MarksPredictor from "@/components/MarksPredictor";
 import axios from "axios";
+import { API_BASE_URL } from "../lib/api";
 const StudentDashboard = () => {
   // const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
@@ -59,7 +60,7 @@ const StudentDashboard = () => {
   useEffect(() => {
     const fetchAttendance = async () => {
       const res = await axios.get(
-        `http://localhost:5002/api/attendance/status?studentId=${profile?._id}`,
+        `${API_BASE_URL}/api/attendance/status?studentId=${profile?._id}`,
         {
           headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
         }
@@ -220,7 +221,9 @@ const AttendanceContent = ({attendanceRecords}) => {
   // Get today's date in YYYY-MM-DD format
   const getTodayDate = () => {
     const today = new Date();
-    return today.toISOString().split("T")[0];
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+    return `${today.getFullYear()}-${month}-${day}`;
   };
 
   const [selectedDate, setSelectedDate] = useState(getTodayDate());
@@ -228,7 +231,7 @@ const AttendanceContent = ({attendanceRecords}) => {
   // Filter attendance records for selected date
   const filteredRecords = useMemo(() => {
     return attendanceRecords.filter((record) => record.date === selectedDate);
-  }, [selectedDate]);
+  }, [attendanceRecords, selectedDate]);
 
   // Format date for display
   const formatDate = (dateString) => {

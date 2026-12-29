@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import { API_BASE_URL, resolveFileUrl } from "../lib/api";
 import {
   Upload,
   File,
@@ -41,7 +42,7 @@ const AssignmentManagementComp = ({submissions,setSubmissions,setPendingAssignme
   const fetchSubmissions = async (assignmentId) => {
     try {
       const res = await axios.get(
-        `http://localhost:5002/api/assignments/${assignmentId}/submissions`,
+        `${API_BASE_URL}/api/assignments/${assignmentId}/submissions`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token")}`,
@@ -70,7 +71,7 @@ const AssignmentManagementComp = ({submissions,setSubmissions,setPendingAssignme
     });
 
     try {
-      await axios.post("http://localhost:5002/api/assignments/upload", data, {
+      await axios.post(`${API_BASE_URL}/api/assignments/upload`, data, {
         headers: {
           Authorization: `Bearer ${token}`,
           "Content-Type": "multipart/form-data",
@@ -98,7 +99,7 @@ const AssignmentManagementComp = ({submissions,setSubmissions,setPendingAssignme
     if (!confirm("Are you sure you want to delete this notice?")) return;
 
     try {
-      await axios.delete(`http://localhost:5002/api/assignments/${id}`, {
+      await axios.delete(`${API_BASE_URL}/api/assignments/${id}`, {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token")}`,
         },
@@ -115,14 +116,14 @@ const AssignmentManagementComp = ({submissions,setSubmissions,setPendingAssignme
   const [gradingSubmission, setGradingSubmission] = useState(null);
   const [selectedGrade, setSelectedGrade] = useState("");
 
-  const handleOpenGrade = (submission) => {
-    setGradingSubmission(submission);
+  const handleOpenGrade = (submission, assignmentId) => {
+    setGradingSubmission({ ...submission, assignmentId });
     setSelectedGrade(submission.grade || "");
   };
 
   const handleGradeSubmit = async (assignmentId, studentId) => {
     await axios.put(
-      `http://localhost:5002/api/assignments/${assignmentId}/grade/${studentId}`,
+      `${API_BASE_URL}/api/assignments/${assignmentId}/grade/${studentId}`,
       { grade: selectedGrade },
       { headers: { Authorization: `Bearer ${localStorage.getItem("token")}` } }
     );
@@ -319,7 +320,7 @@ const AssignmentManagementComp = ({submissions,setSubmissions,setPendingAssignme
                   <div className="flex items-center gap-2 px-3 py-2 bg-blue-50 rounded-lg">
                     <File size={16} className="text-blue-500" />
                     <a
-                      href={`http://localhost:5002/${assignment.fileUrl}`}
+                      href={resolveFileUrl(assignment.fileUrl)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-sm font-medium text-blue-600 hover:text-blue-700 transition-colors"
@@ -368,7 +369,7 @@ const AssignmentManagementComp = ({submissions,setSubmissions,setPendingAssignme
                             </div>
                             <div className="flex gap-4">
                               <a
-                                href={`http://localhost:5002/${sub.fileUrl}`}
+                                href={resolveFileUrl(sub.fileUrl)}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="px-3 py-3 rounded-lg  bg-blue-600 text-white text-sm  hover:bg-blue-700"
@@ -378,74 +379,18 @@ const AssignmentManagementComp = ({submissions,setSubmissions,setPendingAssignme
                               {!sub.grade && (
                                 <button
                                   className="bg-green-600 p-3 rounded-lg text-white"
-                                  onClick={() => handleOpenGrade(sub)}
+                                  onClick={() => handleOpenGrade(sub, assignment._id)}
                                 >
                                   Grade
                                 </button>
                               )}
                               {sub.grade && (
                                 <span
-                                  onClick={() => handleOpenGrade(sub)}
+                                  onClick={() => handleOpenGrade(sub, assignment._id)}
                                   className="ml-2 cursor-pointer bg-gray-400 flex items-center p-3 rounded-lg text-white"
                                 >
                                   Graded: {sub.grade}
                                 </span>
-                              )}
-
-                              {gradingSubmission && (
-                                <div
-                                  className="fixed inset-[60%] w-64 h-64 flex items-center justify-center z-50"
-                                  onClick={() => setGradingSubmission(null)}
-                                >
-                                  <div
-                                    className="bg-white rounded-2xl shadow-xl p-8 w-full max-w-xs relative"
-                                    onClick={(e) => e.stopPropagation()}
-                                  >
-                                    <button
-                                      className="absolute top-4 right-4 text-gray-400 hover:text-gray-700"
-                                      onClick={() => setGradingSubmission(null)}
-                                    >
-                                      <svg
-                                        width="24"
-                                        height="24"
-                                        fill="none"
-                                        stroke="currentColor"
-                                      >
-                                        <path d="M6 6l12 12M6 18L18 6" />
-                                      </svg>
-                                    </button>
-                                    <h3 className="text-xl font-semibold mb-6 text-gray-800 text-center">
-                                      Assign Grade
-                                    </h3>
-                                    <div className="mb-6">
-                                      <select
-                                        value={selectedGrade}
-                                        onChange={(e) =>
-                                          setSelectedGrade(e.target.value)
-                                        }
-                                        className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-50 text-gray-700"
-                                      >
-                                        <option value="">Select Grade</option>
-                                        {GRADE_OPTIONS.map((g) => (
-                                          <option key={g} value={g}>
-                                            {g}
-                                          </option>
-                                        ))}
-                                      </select>
-                                    </div>
-                                    <button
-                                      className="w-full py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition"
-                                      onClick={() =>
-                                        handleGradeSubmit(
-                                          assignment._id,
-                                          gradingSubmission.student?._id
-                                        )
-                                      }
-                                    >
-                                      Save Grade
-                                    </button>
-                                  </div>
-                                </div>
                               )}
                             </div>
                           </li>
@@ -459,6 +404,60 @@ const AssignmentManagementComp = ({submissions,setSubmissions,setPendingAssignme
           </div>
         </div>
       </div>
+
+      {gradingSubmission && (
+        <div
+          className="fixed inset-0 bg-black/50 flex items-center justify-center z-[60] p-4"
+          onClick={() => setGradingSubmission(null)}
+        >
+          <div
+            className="bg-white rounded-2xl shadow-xl p-8 w-full max-w-xs relative"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              className="absolute top-4 right-4 text-gray-400 hover:text-gray-700"
+              onClick={() => setGradingSubmission(null)}
+              aria-label="Close grade dialog"
+            >
+              <svg width="24" height="24" fill="none" stroke="currentColor">
+                <path d="M6 6l12 12M6 18L18 6" />
+              </svg>
+            </button>
+            <h3 className="text-xl font-semibold mb-2 text-gray-800 text-center">
+              Assign Grade
+            </h3>
+            <p className="text-sm text-gray-500 text-center mb-6">
+              {gradingSubmission.student?.name || "Student"}
+            </p>
+            <div className="mb-6">
+              <select
+                value={selectedGrade}
+                onChange={(e) => setSelectedGrade(e.target.value)}
+                className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-50 text-gray-700"
+              >
+                <option value="">Select Grade</option>
+                {GRADE_OPTIONS.map((g) => (
+                  <option key={g} value={g}>
+                    {g}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <button
+              className="w-full py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition disabled:opacity-50"
+              disabled={!selectedGrade}
+              onClick={() =>
+                handleGradeSubmit(
+                  gradingSubmission.assignmentId,
+                  gradingSubmission.student?._id
+                )
+              }
+            >
+              Save Grade
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

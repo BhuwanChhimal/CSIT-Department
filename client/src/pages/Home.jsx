@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { Mouse } from "lucide-react";
 import CourseSection from "../components/Courses";
+import { assetUrl } from "../lib/api";
 
 const Home = () => {
   const [isHovered, setIsHovered] = useState(false);
@@ -40,7 +41,7 @@ const Home = () => {
       <div className="relative w-full min-h-screen">
         <div className="absolute inset-0 w-full h-full -z-10">
           <img
-            src="./clg-img-2.webp"
+            src={assetUrl("clg-img-2.webp")}
             alt="main college image"
             className="w-full h-full object-cover"
           />
@@ -141,7 +142,7 @@ const Home = () => {
         </div>
         <div className="image">
           <img
-            src="./amrit-prasad-pradhan.png"
+            src={assetUrl("amrit-prasad-pradhan.png")}
             alt="Mr. Amrit Prasad Pradhan"
           />
         </div>

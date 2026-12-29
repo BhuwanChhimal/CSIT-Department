@@ -1,5 +1,6 @@
 // components/SyllabusPage.jsx
 import axios from 'axios';
+import { API_BASE_URL } from "../../lib/api";
 import React, { useEffect, useState } from 'react';
 import { useParams } from 'react-router';
 
@@ -11,7 +12,7 @@ const SyllabusPage = () => {
   useEffect(() => {
     const fetchSubjectDetails = async () => {
       try {
-        const res = await axios.get("http://localhost:5002/api/subjects/all");
+        const res = await axios.get(`${API_BASE_URL}/api/subjects/all`);
         console.log('Full API response:', res.data.data);
         console.log('Type of response:', typeof res.data.data);
         console.log('Keys in response:', Object.keys(res.data.data));
@@ -73,9 +74,6 @@ const SyllabusPage = () => {
               {/* Add your chapter details here */}
             </section>
 
-            <section className="semester-specific">
-              {/* {getSemesterSpecificContent(semester)} */}
-            </section>
           </>
         ) : (
           <div>
@@ -87,70 +85,6 @@ const SyllabusPage = () => {
       </div>
     </div>
   );
-};
-
-// Helper function for semester-specific content
-const getSemesterSpecificContent = (semester) => {
-  switch(semester) {
-    case '1':
-      return (
-        <div>
-          <h4>First Semester Resources</h4>
-          <p>Foundation courses and introductory materials</p>
-        </div>
-      );
-    case '2':
-      return (
-        <div>
-          <h4>Second Semester Resources</h4>
-          <p>Building on first semester concepts</p>
-        </div>
-      );
-    case '3':
-      return (
-        <div>
-          <h4>Third Semester Resources</h4>
-          <p>Intermediate level courses</p>
-        </div>
-      );
-    case '4':
-      return (
-        <div>
-          <h4>Fourth Semester Resources</h4>
-          <p>Advanced foundation courses</p>
-        </div>
-      );
-    case '5':
-      return (
-        <div>
-          <h4>Fifth Semester Resources</h4>
-          <p>Specialized courses begin</p>
-        </div>
-      );
-    case '6':
-      return (
-        <div>
-          <h4>Sixth Semester Resources</h4>
-          <p>Advanced specialization courses</p>
-        </div>
-      );
-    case '7':
-      return (
-        <div>
-          <h4>Seventh Semester Resources</h4>
-          <p>Project and elective courses</p>
-        </div>
-      );
-    case '8':
-      return (
-        <div>
-          <h4>Eighth Semester Resources</h4>
-          <p>Final project and capstone courses</p>
-        </div>
-      );
-    default:
-      return null;
-  }
 };
 
 export default SyllabusPage;

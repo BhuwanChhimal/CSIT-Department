@@ -8,7 +8,10 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ command }) => ({
+  // Relative base keeps the production bundle portable across GitHub Pages
+  // project sites (https://user.github.io/repo/) and custom domains.
+  base: command === 'build' ? './' : '/',
   plugins: [react(),
     tailwindcss()
   ],
@@ -17,4 +20,4 @@ export default defineConfig({
       '@': path.resolve(__dirname, 'src'),
     },
   },
-})
+}))

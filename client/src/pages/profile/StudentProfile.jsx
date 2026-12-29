@@ -2,11 +2,11 @@ import React, {useEffect, useState} from 'react';
 import { User, Mail, Phone, MapPin, BookOpen, GraduationCap } from 'lucide-react';
 import useAuthStore from '../../store/authStore';
 import axios from 'axios';
+import { API_BASE_URL } from "../../lib/api";
 
 const StudentProfile = () => {
   const { profile, isLoading, error, fetchProfile } = useAuthStore();
-    const [attendanceRecords, setAttendanceRecords] = useState([]);
-    const [attendancePercentage, setAttendancePercentage] = useState(0);
+  const [attendancePercentage, setAttendancePercentage] = useState(0);
   useEffect(() => {
     console.log('Fetching profile...'); // Debug log
     fetchProfile();
@@ -18,20 +18,18 @@ const StudentProfile = () => {
   useEffect(() => {
     const fetchAttendance = async () => {
       const res = await axios.get(
-        `http://localhost:5002/api/attendance/status?studentId=${profile?._id}`,
+        `${API_BASE_URL}/api/attendance/status?studentId=${profile?._id}`,
         {
           headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
         }
       );
-      setAttendanceRecords(res.data);
-
       // Calculate percentage
       const total = res.data.length;
       const present = res.data.filter((r) => r.status === "Present").length;
       const percentage = total > 0 ? Math.round((present / total) * 100) : 0;
       setAttendancePercentage(percentage);
     };
-    fetchAttendance();
+    if (profile?._id) fetchAttendance();
   }, [profile?._id]);
   const studentData = {
     ...profile,

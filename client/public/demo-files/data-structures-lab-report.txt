@@ -1,0 +1,11 @@
+Data Structures and Algorithms Lab Report
+Sorting Algorithms: Bubble Sort, Insertion Sort, Merge Sort, and Quick Sort
+
+Objective
+Implement the four sorting algorithms discussed in class, compare their running time on different input sizes, and explain when each algorithm is appropriate in practice.
+
+Tasks
+1. Write a program that reads a list of integers and sorts it using each algorithm.
+2. Count comparisons and swaps performed by every algorithm.
+3. Test each implementation on sorted, reverse-sorted, and random arrays of 100, 1000, and 10000 elements.
+4. Prepare a short report with a table of results and a conclusion about time complexity.

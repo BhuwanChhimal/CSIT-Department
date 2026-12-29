@@ -1,5 +1,8 @@
 import React, { useState } from "react";
 import axios from "axios";
+import { API_BASE_URL, IS_DEMO_MODE } from "../lib/api";
+import { resetDemoData } from "../lib/demoBackend";
+import { DEMO_ACCOUNTS } from "../data/demoData";
 import { useNavigate } from "react-router";
 import useAuthStore from "../store/authStore";
 import {
@@ -9,6 +12,7 @@ import {
   GraduationCap,
   Users,
   Shield,
+  RotateCcw,
 } from "lucide-react";
 import { toast } from "react-hot-toast";
 const AuthPage = () => {
@@ -75,6 +79,24 @@ const AuthPage = () => {
     setErrors({});
   };
 
+  const fillDemoAccount = (account) => {
+    setIsLogin(true);
+    setErrors({});
+    setFormData({
+      name: account.name,
+      email: account.email,
+      password: account.password,
+      role: account.role,
+    });
+    toast.success(`${account.label} demo account filled. Press Sign In.`);
+  };
+
+  const handleResetDemo = () => {
+    resetDemoData();
+    setErrors({});
+    toast.success("Demo data reset to its original state.");
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -88,7 +110,7 @@ const AuthPage = () => {
     const endpoint = isLogin ? "/api/auth/login" : "/api/auth/register";
     try {
       const res = await axios.post(
-        `http://localhost:5002${endpoint}`,
+        `${API_BASE_URL}${endpoint}`,
         formData
       );
 
@@ -111,7 +133,9 @@ const AuthPage = () => {
 
       // Redirect based on role
       const role = res.data.user.role;
-      toast.success("Logged in successfully");
+      toast.success(
+        isLogin ? "Logged in successfully" : "Account created successfully"
+      );
       if (role === "student") {
         navigate("/student/dashboard", { replace: true });
       } else if (role === "teacher") {
@@ -121,8 +145,9 @@ const AuthPage = () => {
       }
       setIsLoading(false);
     } catch (err) {
-      toast.error("Invalid credentials");
-      setErrors(err.response?.data?.message || "Something went wrong");
+      const message = err.response?.data?.message || "Something went wrong";
+      toast.error(message);
+      setErrors(message);
     } finally {
       setIsLoading(false);
     }
@@ -314,6 +339,52 @@ const AuthPage = () => {
                 )}
               </button>
             </form>
+
+            {/* Demo access (static demo build only) */}
+            {IS_DEMO_MODE && (
+              <div className="mt-8 rounded-2xl border border-blue-100 bg-blue-50/70 p-4">
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <p className="text-sm font-semibold text-blue-900">
+                    Demo accounts
+                  </p>
+                  <button
+                    type="button"
+                    onClick={handleResetDemo}
+                    className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 hover:text-blue-900"
+                  >
+                    <RotateCcw className="w-3 h-3" /> Reset demo data
+                  </button>
+                </div>
+                <div className="space-y-2">
+                  {DEMO_ACCOUNTS.map((account) => (
+                    <div
+                      key={account.email}
+                      className="flex items-center justify-between gap-3 rounded-xl bg-white/80 px-3 py-2"
+                    >
+                      <div className="min-w-0">
+                        <p className="text-sm font-medium text-gray-800">
+                          {account.label}
+                        </p>
+                        <p className="text-xs text-gray-500 truncate">
+                          {account.email} · {account.password}
+                        </p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => fillDemoAccount(account)}
+                        className="shrink-0 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700"
+                      >
+                        Use
+                      </button>
+                    </div>
+                  ))}
+                </div>
+                <p className="mt-3 text-xs text-blue-800/80">
+                  This public site runs with an in-browser demo database. Data
+                  you add stays only in this browser.
+                </p>
+              </div>
+            )}
 
             {/* Footer */}
             <div className="mt-8 text-center">
